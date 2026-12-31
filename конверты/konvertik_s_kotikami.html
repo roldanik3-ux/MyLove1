@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Письмо для тебя 🐾</title>
+    <style>
+        /* --- Базовые настройки и шрифты --- */
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@300;500&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: #1e1b2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            perspective: 1500px;
+        }
+
+        /* --- Фон --- */
+        .aurora-bg {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(255, 182, 193, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(135, 206, 235, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 224, 0.1) 0%, transparent 40%);
+            animation: auroraMove 15s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes auroraMove {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.2) rotate(5deg); }
+        }
+
+        .winter-frame {
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(173, 216, 230, 0.1), inset 0 0 20px rgba(173, 216, 230, 0.1);
+            pointer-events: none;
+            z-index: 10;
+        }
+        .winter-frame::before, .winter-frame::after {
+            content: '🐾';
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .winter-frame::before { top: -12px; left: -12px; }
+        .winter-frame::after { bottom: -12px; right: -12px; }
+
+        #snowCanvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ==========================================
+           ФОТОГРАФИИ ПОЛАРОИДЫ НА ФОНЕ
+           ========================================== */
+        .photo-collage {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; /* Чтобы фото не перекрывали клики по конверту */
+            z-index: 2; /* Под конвертом, но над фоном */
+            overflow: hidden;
+        }
+
+        .polaroid {
+            position: absolute;
+            background: #fff;
+            padding: 10px 10px 35px 10px; /* Нижний отступ больше для эффекта полароида */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border-radius: 3px;
+            transition: transform 0.4s ease, z-index 0s;
+            pointer-events: auto; /* Разрешаем наведение мышки на сами фото */
+            cursor: pointer;
+        }
+
+        /* Эффект при наведении (на ПК) */
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 20 !important;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+
+        /* Декоративный скотч (Washi Tape) на фото */
+        .polaroid::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 60px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(2px);
+            z-index: 2;
+        }
+
+        /* Индивидуальное расположение каждого фото (Наклон, размер, перекрытие) */
+        .p1 { top: 12%; left: 4%; width: 160px; height: 200px; transform: rotate(-12deg); z-index: 3; }
+        .p2 { top: 45%; left: 2%; width: 180px; height: 230px; transform: rotate(8deg); z-index: 1; }
+        .p3 { bottom: 8%; left: 8%; width: 150px; height: 190px; transform: rotate(-5deg); z-index: 2; }
+        
+        .p4 { top: 15%; right: 5%; width: 170px; height: 220px; transform: rotate(15deg); z-index: 2; }
+        .p5 { bottom: 10%; right: 4%; width: 165px; height: 210px; transform: rotate(-10deg); z-index: 3; }
+
+        /* ==========================================
+           3D КОНВЕРТ-КОТИК
+           ========================================== */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            z-index: 5; /* Поверх фотографий */
+            transition: transform 0.5s ease;
+            animation: floatEnvelope 4s ease-in-out infinite;
+        }
+
+        @keyframes floatEnvelope {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #fdf5e6;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Ушки */
+        .cat-ear {
+            position: absolute;
+            top: -25px;
+            width: 50px;
+            height: 50px;
+            background: #fdf5e6;
+            z-index: 2;
+        }
+        .cat-ear.left { left: 20px; border-radius: 50% 10% 0 0; transform: rotate(-15deg); }
+        .cat-ear.right { right: 20px; border-radius: 10% 50% 0 0; transform: rotate(15deg); }
+        .cat-ear::after {
+            content: '';
+            position: absolute;
+            top: 5px; left: 10px; width: 30px; height: 35px;
+            background: #ffb6c1;
+            border-radius: 50% 10% 0 0;
+        }
+        .cat-ear.right::after { left: 10px; border-radius: 10% 50% 0 0; }
+
+        /* Клапан */
+        .flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid transparent; border-right: 160px solid transparent;
+            border-top: 120px solid #ffe4e1;
+            border-radius: 10px 10px 0 0;
+            transform-origin: top;
+            transition: transform 0.8s ease-in-out, border-top-color 0.8s ease;
+            z-index: 4;
+        }
+
+        /* Карман */
+        .pocket {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+            background: #fdf5e6; border-radius: 10px; z-index: 3;
+        }
+        .pocket::before {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid #faebd7; border-top: 110px solid transparent;
+            border-bottom: 110px solid transparent; border-radius: 0 0 0 10px;
+        }
+        .pocket::after {
+            content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 0;
+            border-right: 160px solid #faebd7; border-top: 110px solid transparent;
+            border-bottom: 110px solid transparent; border-radius: 0 0 10px 0;
+        }
+
+        .pocket-bottom {
+            position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+            border-left: 160px solid transparent; border-right: 160px solid transparent;
+            border-bottom: 120px solid #fff8dc; z-index: 3; border-radius: 0 0 10px 10px;
+        }
+
+        /* Мордочка */
+        .cat-face {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 60px; z-index: 4;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .cat-eyes { display: flex; gap: 25px; margin-bottom: 5px; }
+        .cat-eye {
+            width: 8px; height: 8px; background: #333; border-radius: 50%;
+            animation: blink 4s infinite;
+        }
+        @keyframes blink {
+            0%, 96%, 100% { transform: scaleY(1); }
+            98% { transform: scaleY(0.1); }
+        }
+        .cat-nose {
+            width: 10px; height: 8px; background: #ffb6c1;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+        }
+        .cat-nose::before, .cat-nose::after {
+            content: ''; position: absolute; top: 8px; width: 6px; height: 6px;
+            border-bottom: 1.5px solid #333; border-radius: 50%;
+        }
+        .cat-nose::before { left: -4px; transform: rotate(-15deg); }
+        .cat-nose::after { right: -4px; transform: rotate(15deg); }
+
+        /* Усики */
+        .cat-whiskers { position: absolute; width: 100%; height: 100%; top: 50%; pointer-events: none; }
+        .cat-whiskers::before, .cat-whiskers::after {
+            content: ''; position: absolute; width: 30px; height: 1px; background: #333;
+        }
+        .cat-whiskers::before { left: -35px; top: 10px; box-shadow: 0 8px 0 #333, 0 16px 0 #333; transform: rotate(10deg); }
+        .cat-whiskers::after { right: -35px; top: 10px; box-shadow: 0 8px 0 #333, 0 16px 0 #333; transform: rotate(-10deg); }
+
+        /* Печать */
+        .wax-seal {
+            position: absolute; top: 85px; left: 50%; transform: translateX(-50%);
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 0 10px rgba(255,255,255,0.6);
+            z-index: 5; transition: opacity 0.5s ease;
+        }
+
+        /* Письмо */
+        .letter {
+            position: absolute; top: 10px; left: 10px; width: 300px; height: 200px;
+            background: #fffaf0; border-radius: 5px; padding: 20px; box-sizing: border-box;
+            z-index: 2; transition: transform 0.8s ease-in-out, height 0.8s ease-in-out, z-index 0s 0.4s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; overflow: hidden;
+            background-image: radial-gradient(#ffb6c1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .letter h2 {
+            font-family: 'Caveat', cursive; color: #d2691e; margin: 0 0 10px 0; font-size: 28px;
+            opacity: 0; transition: opacity 0.5s ease 0.6s;
+        }
+        .letter p {
+            font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 13px;
+            color: #333; line-height: 1.5; margin: 0;
+            opacity: 0; transition: opacity 0.5s ease 0.8s;
+            background: rgba(255, 250, 240, 0.8); padding: 10px; border-radius: 10px;
+        }
+
+        /* СОСТОЯНИЕ ОТКРЫТОГО КОНВЕРТА */
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); border-top-color: #fdf5e6; z-index: 1; }
+        .envelope-wrapper.open .wax-seal { opacity: 0; }
+        .envelope-wrapper.open .letter {
+            transform: translateY(-180px); height: 260px; z-index: 6;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(255, 182, 193, 0.5);
+            border: 1px solid rgba(255, 182, 193, 0.5);
+        }
+        .envelope-wrapper.open .letter h2,
+        .envelope-wrapper.open .letter p { opacity: 1; }
+
+        .click-hint {
+            position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6); font-size: 14px; letter-spacing: 1px;
+            animation: pulseHint 2s infinite; white-space: nowrap;
+        }
+        .envelope-wrapper.open .click-hint { opacity: 0; transition: opacity 0.3s; }
+
+        @keyframes pulseHint {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; text-shadow: 0 0 10px #fff; }
+        }
+
+        /* ==========================================
+           АДАПТИВ ДЛЯ МОБИЛОК (ФОТО УХОДЯТ В УГЛЫ)
+           ========================================== */
+        @media (max-width: 900px) {
+            .p1 { width: 120px; height: 150px; top: 5%; left: 5%; }
+            .p2 { width: 110px; height: 140px; top: 25%; left: 2%; }
+            .p3 { display: none; } /* Прячем третье, чтобы не мешало */
+            .p4 { width: 120px; height: 150px; top: 5%; right: 5%; }
+            .p5 { width: 110px; height: 140px; bottom: 5%; right: 2%; }
+        }
+
+        @media (max-width: 500px) {
+            .envelope { width: 280px; height: 190px; }
+            .flap { border-left-width: 140px; border-right-width: 140px; border-top-width: 100px; }
+            .pocket::before { border-left-width: 140px; border-top-width: 95px; border-bottom-width: 95px; }
+            .pocket::after { border-right-width: 140px; border-top-width: 95px; border-bottom-width: 95px; }
+            .pocket-bottom { border-left-width: 140px; border-right-width: 140px; border-bottom-width: 100px; }
+            .letter { width: 260px; height: 170px; padding: 15px; }
+            .envelope-wrapper.open .letter { transform: translateY(-160px); height: 240px; }
+            .wax-seal { top: 65px; }
+            .cat-ear { width: 40px; height: 40px; top: -20px; }
+            .cat-ear.left { left: 15px; }
+            .cat-ear.right { right: 15px; }
+            .cat-ear::after { width: 25px; height: 30px; }
+            
+            /* Еще меньше фото на телефонах, чтобы не перекрывать письмо */
+            .polaroid { opacity: 0.6; } /* Делаем их полупрозрачными */
+            .p1 { width: 90px; height: 120px; top: 2%; left: 2%; }
+            .p2 { display: none; }
+            .p4 { width: 90px; height: 120px; top: 2%; right: 2%; }
+            .p5 { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+    <div class="winter-frame"></div>
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- ФОТОГРАФИИ НА ФОНЕ -->
+    <div class="photo-collage">
+        <!-- Фото 1 (Слева вверху) -->
+        <div class="polaroid p1">
+            <img src="2.jpg" alt="Фото 1">
+        </div>
+        <!-- Фото 2 (Слева посередине) -->
+        <div class="polaroid p2">
+            <img src="9.jpg" alt="Фото 2">
+        </div>
+        <!-- Фото 3 (Слева внизу) -->
+        <div class="polaroid p3">
+            <img src="3.jpg" alt="Фото 3">
+        </div>
+        
+        <!-- Фото 4 (Справа вверху) -->
+        <div class="polaroid p4">
+            <img src="11.jpg" alt="Фото 4">
+        </div>
+        <!-- Фото 5 (Справа внизу) -->
+        <div class="polaroid p5">
+            <img src="6.jpg" alt="Фото 5">
+        </div>
+    </div>
+
+    <!-- Конверт -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+            <div class="cat-ear left"></div>
+            <div class="cat-ear right"></div>
+            
+            <div class="flap"></div>
+            
+            <div class="letter">
+                <h2>Моему любимому котику...</h2>
+                <p>
+                    С Новым Годом! 🐾<br>
+                    Пусть этот год будет таким же<br> 
+                    мягким, уютным и теплым,<br> 
+                    как твои объятия.<br><br>
+                    Мур-мур! Очень тебя люблю! 💖
+                </p>
+            </div>
+            
+            <div class="pocket"></div>
+            <div class="pocket-bottom"></div>
+            
+            <div class="cat-face">
+                <div class="cat-eyes">
+                    <div class="cat-eye"></div>
+                    <div class="cat-eye"></div>
+                </div>
+                <div class="cat-nose"></div>
+                <div class="cat-whiskers"></div>
+            </div>
+
+            <div class="wax-seal">🐾</div>
+        </div>
+        <div class="click-hint">Нажми на котика 👆</div>
+    </div>
+
+    <script>
+        /* ==========================================
+           1. ЛОГИКА ОТКРЫТИЯ КОНВЕРТА
+           ========================================== */
+        const wrapper = document.getElementById('envelopeWrapper');
+        let isOpen = false;
+
+        wrapper.addEventListener('click', () => {
+            if (!isOpen) {
+                wrapper.classList.add('open');
+                isOpen = true;
+                createCatMagic();
+            } else {
+                wrapper.classList.remove('open');
+                isOpen = false;
+            }
+        });
+
+        /* ==========================================
+           2. ВЗРЫВ КОШАЧЬЕЙ МАГИИ ПРИ ОТКРЫТИИ
+           ========================================== */
+        function createCatMagic() {
+            const rect = wrapper.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            const emojis = ['🐾', '💖', '✨', '🐱', '🐈', '🌟', '❤️'];
+            
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = `${centerX}px`;
+                sparkle.style.top = `${centerY}px`;
+                sparkle.style.fontSize = `${Math.random() * 20 + 15}px`;
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '100';
+                sparkle.style.transition = 'all 1.2s cubic-bezier(0.25, 1, 0.5, 1)';
+                
+                document.body.appendChild(sparkle);
+
+                requestAnimationFrame(() => {
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 250 + 80;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance - 80; 
+                    
+                    sparkle.style.transform = `translate(${tx}px, ${ty}px) scale(0) rotate(${Math.random() * 360}deg)`;
+                    sparkle.style.opacity = '0';
+                });
+
+                setTimeout(() => sparkle.remove(), 1200);
+            }
+        }
+
+        /* ==========================================
+           3. ПАДАЮЩИЕ СНЕЖИНКИ И ЛАПКИ (Canvas)
+           ========================================== */
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const particles = [];
+        const particleCount = 60;
+        const emojis = ['❄️', '🐾', '✨', '💖'];
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 15 + 10,
+                speedY: Math.random() * 1 + 0.5,
+                speedX: Math.random() * 0.5 - 0.25,
+                emoji: emojis[Math.floor(Math.random() * emojis.length)],
+                opacity: Math.random() * 0.5 + 0.3
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                ctx.globalAlpha = p.opacity;
+                ctx.font = `${p.size}px Arial`;
+                ctx.fillText(p.emoji, p.x, p.y);
+
+                p.y += p.speedY;
+                p.x += p.speedX;
+
+                if (p.y > height) {
+                    p.y = -20;
+                    p.x = Math.random() * width;
+                }
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        drawParticles();
+
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+    </script>
+</body>
+</html>
