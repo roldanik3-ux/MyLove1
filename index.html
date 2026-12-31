@@ -2,414 +2,469 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Для моей любимой 🐾💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом, Любимая! ❄️</title>
     <style>
-        /* --- Базовые настройки и шрифты --- */
-        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@400;500&display=swap');
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent; /* Убираем синюю рамку при клике на мобильных */
-        }
-
+        /* --- Базовые стили и Новогодняя атмосфера --- */
         body {
             margin: 0;
             padding: 0;
-            /* 100dvh решает проблему с адресной строкой в мобильных браузерах */
-            height: 100dvh; 
-            background: linear-gradient(135deg, #ffe6e6 0%, #f3e5f5 50%, #e8eaf6 100%);
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            font-family: 'Montserrat', sans-serif;
-            overflow: hidden;
-            perspective: 1500px;
-            touch-action: manipulation; /* Убирает задержку в 300мс при тапах */
+            min-height: 100vh;
+            padding-bottom: 100px; /* Отступ снизу, чтобы кнопка не перекрывала контент */
         }
 
-        /* --- Романтичный фон --- */
-        #bgCanvas {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* ==========================================
-           КОНВЕРТ-КОТИК
-           ========================================== */
-        .envelope-wrapper {
-            position: relative;
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-top: 40px;
+            text-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff;
+            animation: glow 2s ease-in-out infinite alternate;
             z-index: 10;
-            transition: transform 0.5s ease;
-            animation: floatEnvelope 4s ease-in-out infinite;
-            cursor: pointer;
-            transform-origin: center center; 
         }
 
-        @keyframes floatEnvelope {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff0055, 0 0 30px #ff0055; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #00e5ff, 0 0 40px #00e5ff; }
         }
 
-        .envelope {
-            position: relative;
-            width: 340px;
-            height: 240px;
-            background: #ffd1dc;
-            border-radius: 8px;
-            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
-            transform-style: preserve-3d;
-        }
-
-        /* --- Ушки --- */
-        .cat-ear {
-            position: absolute;
-            top: -25px;
-            width: 50px;
-            height: 50px;
-            background: #ffd1dc;
-            z-index: 1;
-        }
-        .cat-ear.left { left: 20px; border-radius: 50% 10% 0 0; transform: rotate(-15deg); }
-        .cat-ear.right { right: 20px; border-radius: 10% 50% 0 0; transform: rotate(15deg); }
-        .cat-ear::after {
-            content: ''; position: absolute; top: 5px; left: 10px; width: 30px; height: 35px;
-            background: #ffb6c1; border-radius: 50% 10% 0 0;
-        }
-        .cat-ear.right::after { left: 10px; border-radius: 10% 50% 0 0; }
-
-        .envelope-back {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: #ffb6c1; border-radius: 8px; z-index: 1;
-        }
-
-        .flap {
-            position: absolute; top: 0; left: 0; width: 0; height: 0;
-            border-left: 170px solid transparent; border-right: 170px solid transparent;
-            border-top: 130px solid #ffc0cb; border-radius: 8px 8px 0 0;
-            transform-origin: top;
-            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-top-color 0.8s;
-            z-index: 4;
-        }
-
-        .pocket-left {
-            position: absolute; bottom: 0; left: 0; width: 0; height: 0;
-            border-left: 170px solid #ffd1dc; border-top: 120px solid transparent;
-            border-bottom: 120px solid transparent; border-radius: 0 0 0 8px; z-index: 3;
-        }
-        .pocket-right {
-            position: absolute; bottom: 0; right: 0; width: 0; height: 0;
-            border-right: 170px solid #ffd1dc; border-top: 120px solid transparent;
-            border-bottom: 120px solid transparent; border-radius: 0 0 8px 0; z-index: 3;
-        }
-        .pocket-bottom {
-            position: absolute; bottom: 0; left: 0; width: 0; height: 0;
-            border-left: 170px solid transparent; border-right: 170px solid transparent;
-            border-bottom: 130px solid #ffe4e1; border-radius: 0 0 8px 8px; z-index: 3;
-        }
-
-        /* --- Мордочка --- */
-        .cat-face {
-            position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%);
-            width: 80px; height: 60px; z-index: 4;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        /* --- Фоновые снежинки --- */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
+            z-index: -1;
         }
-        .cat-eyes { display: flex; gap: 25px; margin-bottom: 5px; }
-        .cat-eye {
-            width: 8px; height: 8px; background: #4a4a4a; border-radius: 50%;
-            animation: blink 4s infinite;
+
+        /* --- ДЕД МОРОЗ НА САНЯХ (ФОН) --- */
+        .santa-fly {
+            position: fixed;
+            font-size: 60px;
+            z-index: 1; 
+            pointer-events: none;
+            white-space: nowrap;
+            opacity: 0;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6));
         }
-        @keyframes blink {
-            0%, 96%, 100% { transform: scaleY(1); }
-            98% { transform: scaleY(0.1); }
+        .santa-fly.active {
+            animation: flyAcross 18s linear forwards, bobbing 2s ease-in-out infinite alternate;
         }
-        .cat-nose {
-            width: 10px; height: 8px; background: #ff69b4;
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        @keyframes flyAcross {
+            0% { transform: translateX(110vw); opacity: 0; }
+            5% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(-20vw); opacity: 0; }
+        }
+        @keyframes bobbing {
+            0% { margin-top: 0px; }
+            100% { margin-top: -20px; }
+        }
+
+        /* --- Галерея --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        /* --- Карточка с фото --- */
+        .photo-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             position: relative;
         }
-        .cat-nose::before, .cat-nose::after {
-            content: ''; position: absolute; top: 8px; width: 6px; height: 6px;
-            border-bottom: 1.5px solid #4a4a4a; border-radius: 50%;
-        }
-        .cat-nose::before { left: -4px; transform: rotate(-15deg); }
-        .cat-nose::after { right: -4px; transform: rotate(15deg); }
-        .cat-whiskers { position: absolute; width: 100%; height: 100%; top: 50%; }
-        .cat-whiskers::before, .cat-whiskers::after {
-            content: ''; position: absolute; width: 30px; height: 1px; background: #4a4a4a;
-        }
-        .cat-whiskers::before { left: -35px; top: 10px; box-shadow: 0 8px 0 #4a4a4a, 0 16px 0 #4a4a4a; transform: rotate(10deg); }
-        .cat-whiskers::after { right: -35px; top: 10px; box-shadow: 0 8px 0 #4a4a4a, 0 16px 0 #4a4a4a; transform: rotate(-10deg); }
 
-        /* --- Печать --- */
-        .seal {
-            position: absolute; top: 100px; left: 50%; transform: translateX(-50%);
-            width: 60px; height: 60px; background: linear-gradient(135deg, #ff69b4, #db7093);
-            border-radius: 50%; display: flex; justify-content: center; align-items: center;
-            font-size: 28px; box-shadow: 0 4px 15px rgba(219, 112, 147, 0.5), inset 0 0 10px rgba(255,255,255,0.4);
-            z-index: 5; transition: opacity 0.4s ease, transform 0.4s ease;
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /* ==========================================
-           ПИСЬМО С ФОТО
-           ========================================== */
-        .letter {
-            position: absolute; top: 15px; left: 15px; width: 310px; height: 320px;
-            background: #fffaf0; border-radius: 4px; padding: 20px;
-            z-index: 2; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0s 0.4s, box-shadow 0.4s;
-            display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
-            text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #ffe4e1;
-            background-image: radial-gradient(#ffd1dc 1px, transparent 1px); background-size: 25px 25px;
+        /* Эффект после стирания */
+        .image-container.revealed {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 0 20px #ffd700, 0 0 40px #ff0055;
+            z-index: 20;
+            border: 2px solid rgba(255, 215, 0, 0.5);
         }
 
-        .photo-container {
-            background: #fff; padding: 8px 8px 12px 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            border: 1px solid #f8bbd0; transform: rotate(-3deg); margin-bottom: 15px;
-            transition: transform 0.3s ease; background: rgba(255, 255, 255, 0.9); border-radius: 4px;
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
-        .photo-container img {
-            width: 140px; height: 140px; object-fit: cover; display: block; border-radius: 2px;
+        .scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+            transition: opacity 0.5s ease;
         }
 
-        .letter h2 {
-            font-family: 'Caveat', cursive; color: #db7093; margin: 0 0 5px 0; font-size: 28px;
-            opacity: 0; transition: opacity 0.5s ease 0.5s;
-            background: rgba(255, 250, 240, 0.8); padding: 0 10px; border-radius: 10px;
+        .caption {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            text-align: center;
+            color: #e0e0e0;
+            font-weight: 500;
+            line-height: 1.4;
+            transition: color 0.5s ease;
         }
 
-        .letter p {
-            font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 15px;
-            color: #5d4037; line-height: 1.5; margin: 0; opacity: 0;
-            transition: opacity 0.5s ease 0.7s; background: rgba(255, 250, 240, 0.9);
-            padding: 10px; border-radius: 10px;
+        .image-container.revealed + .caption {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
         }
 
-        /* Подсказка */
-        .hint {
-            position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%);
-            color: #db7093; font-size: 15px; letter-spacing: 1px; white-space: nowrap;
-            transition: opacity 0.3s ease; font-weight: 500;
+        /* --- Частицы --- */
+        .reveal-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 24px;
+            transform: translate(-50%, -50%);
+            animation: burstOut 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
-        /* ==========================================
-           СОСТОЯНИЯ ОТКРЫТИЯ
-           ========================================== */
-        .envelope-wrapper.step-1 .seal { opacity: 0; transform: translateX(-50%) scale(1.5); }
-        .envelope-wrapper.step-2 .flap {
-            transform: rotateX(180deg); border-top-color: #ffd1dc; z-index: 1;
-        }
-        .envelope-wrapper.step-3 .letter {
-            transform: translateY(-240px); z-index: 6;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 0 20px rgba(255, 105, 180, 0.3);
-        }
-        .envelope-wrapper.step-3 .letter h2,
-        .envelope-wrapper.step-3 .letter p { opacity: 1; }
-
-        /* ==========================================
-           ЭФФЕКТ НАВЕДЕНИЯ ТОЛЬКО ДЛЯ ПК (Устройства с мышкой)
-           ========================================== */
-        @media (hover: hover) and (pointer: fine) {
-            .photo-container:hover { transform: rotate(0deg) scale(1.05); }
+        @keyframes burstOut {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
         }
 
         /* ==========================================
-           ОПТИМИЗАЦИЯ ДЛЯ ТЕЛЕФОНОВ (Адаптив)
+           КНОПКА ПЕРЕХОДА НА СЛЕДУЮЩУЮ СТРАНИЦУ
            ========================================== */
-        
-        /* Для экранов меньше 400px (iPhone SE и подобные) */
-        @media (max-width: 400px) {
-            .envelope-wrapper {
-                transform: scale(0.85); /* Уменьшаем весь конверт */
+        .next-page-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff0055, #ffd700);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+            z-index: 100;
+            transition: all 0.3s ease;
+            animation: pulseBtn 2s infinite;
+            border: 2px solid white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .next-page-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.9);
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 10px #ff0055; }
+            50% { box-shadow: 0 0 30px #ffd700; }
+            100% { box-shadow: 0 0 10px #ff0055; }
+        }
+
+        /* --- Адаптив для телефонов --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .gallery { padding: 20px; grid-template-columns: 1fr; }
+            .image-container { height: 400px; }
+            .santa-fly { font-size: 40px; }
+            
+            .next-page-btn {
+                bottom: 20px;
+                padding: 12px 30px;
+                font-size: 1rem;
+                width: 80%;
+                text-align: center;
             }
-            .hint { font-size: 13px; bottom: -50px; }
-        }
-
-        /* Для низких экранов (когда телефон повернут горизонтально) */
-        @media (max-height: 600px) {
-            .envelope-wrapper {
-                transform: scale(0.7); 
-            }
-            .envelope-wrapper.step-3 .letter {
-                transform: translateY(-200px); 
-            }
-            .hint { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <canvas id="bgCanvas"></canvas>
+    <canvas id="snowCanvas"></canvas>
 
-    <div class="envelope-wrapper" id="envelopeWrapper">
-        <div class="envelope">
-            <div class="cat-ear left"></div>
-            <div class="cat-ear right"></div>
-            <div class="envelope-back"></div>
-            
-            <div class="letter">
-                <div class="photo-container">
-                    <!-- ТУТ ИЗМЕНЕНО НАЗВАНИЕ ФОТО НА 13.jpg -->
-                    <img src="13.jpg" alt="Наше фото">
-                </div>
-                <h2>Моей любимой...</h2>
-                <p>Тебе так идут эти патчи ✨<br>Мур-мур! Очень тебя люблю! ❤️</p>
-            </div>
-            
-            <div class="flap"></div>
-            <div class="pocket-left"></div>
-            <div class="pocket-right"></div>
-            <div class="pocket-bottom"></div>
-            
-            <div class="cat-face">
-                <div class="cat-eyes">
-                    <div class="cat-eye"></div>
-                    <div class="cat-eye"></div>
-                </div>
-                <div class="cat-nose"></div>
-                <div class="cat-whiskers"></div>
-            </div>
+    <h1>С Новым Годом, Любимая! 🎄❤️</h1>
 
-            <div class="seal">🐾</div>
+    <div class="gallery">
+
+        <!-- ФОТО 1 -->
+        <div class="photo-card">
+            <div class="image-container">
+                <img src="2.jpg" alt="Фото 1">
+                <canvas class="scratch-canvas" data-text="Потри меня 🎁"></canvas>
+            </div>
+            <p class="caption">С тобой даже закаты становятся в сто раз красивее. Люблю тебя! 🥰</p>
         </div>
-        
-        <div class="hint" id="hint">Нажми, чтобы сломать печать 💌</div>
+
+        <!-- ФОТО 2 -->
+        <div class="photo-card">
+            <div class="image-container">
+                <img src="9.jpg" alt="Фото 2">
+                <canvas class="scratch-canvas" data-text="Три! ❄️"></canvas>
+            </div>
+            <p class="caption">Моя самая красивая девочка в мире. Спасибо, что ты есть. 💖</p>
+        </div>
+
+        <!-- ФОТО 3 -->
+        <div class="photo-card">
+            <div class="image-container">
+                <img src="3.jpg" alt="Фото 3">
+                <canvas class="scratch-canvas" data-text="Сотри зиму 🌨️"></canvas>
+            </div>
+            <p class="caption">Даже твои милые ножки и розовый свет — это мой самый уютный дом. 🏠</p>
+        </div>
+
+        <!-- ФОТО 4 -->
+        <div class="photo-card">
+            <div class="image-container">
+                <img src="11.jpg" alt="Фото 4">
+                <canvas class="scratch-canvas" data-text="Секретик 🍝"></canvas>
+            </div>
+            <p class="caption">Наш самый вкусный рецепт! Готовим вместе на Новый год? 😋</p>
+        </div>
+
+        <!-- ФОТО 5 -->
+        <div class="photo-card">
+            <div class="image-container">
+                <img src="6.jpg" alt="Фото 5">
+                <canvas class="scratch-canvas" data-text="Котик 🐈"></canvas>
+            </div>
+            <p class="caption">Мы с котом передаем тебе огромный привет и миллион поцелуев! 🐾</p>
+        </div>
+
+         <div class="photo-card">
+            <div class="image-container">
+                <img src="8.jpg" alt="Фото 6">
+                <canvas class="scratch-canvas" data-text="Ручки🫴💓🫳"></canvas>
+            </div>
+            <p class="caption">Никогда не отпущу твою руку 🩵</p>
+        </div>
+
     </div>
+
+    <!-- КНОПКА ПЕРЕХОДА -->
+    <!-- Обязательно поменяйте href="letter.html" на название вашей второй страницы -->
+    <a href="konvertik_s_kotikami.html" class="next-page-btn">А тут для тебя сюрприз... 💌</a>
 
     <script>
         /* ==========================================
-           1. ЛОГИКА ПОШАГОВОГО ОТКРЫТИЯ
+           1. ЛОГИКА СТИРАНИЯ (СКРЕТЧ-КАРТА)
            ========================================== */
-        const wrapper = document.getElementById('envelopeWrapper');
-        const hint = document.getElementById('hint');
-        let currentStep = 0;
+        const canvases = document.querySelectorAll('.scratch-canvas');
 
-        wrapper.addEventListener('click', (e) => {
-            if (currentStep === 3) return;
+        canvases.forEach(canvas => {
+            const ctx = canvas.getContext('2d');
+            const img = canvas.previousElementSibling; 
+            
+            const setupCanvas = () => {
+                canvas.width = img.clientWidth;
+                canvas.height = img.clientHeight;
+                initCanvas(canvas, ctx);
+            };
 
-            currentStep++;
+            img.onload = setupCanvas;
+            if (img.complete) setupCanvas();
 
-            if (currentStep === 1) {
-                wrapper.classList.add('step-1');
-                hint.innerText = "Теперь открой клапан... ✉️";
-                const x = e.clientX || window.innerWidth / 2;
-                const y = e.clientY || window.innerHeight / 2;
-                createSparks(x, y);
-            } 
-            else if (currentStep === 2) {
-                wrapper.classList.add('step-2');
-                hint.innerText = "Доставай письмо! 📜";
-            } 
-            else if (currentStep === 3) {
-                wrapper.classList.add('step-3');
-                hint.style.opacity = '0';
-                createSparks(window.innerWidth / 2, window.innerHeight / 2 - 100);
+            let isDrawing = false;
+
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; draw(e, canvas, ctx); });
+            canvas.addEventListener('mousemove', (e) => draw(e, canvas, ctx));
+            window.addEventListener('mouseup', () => { isDrawing = false; checkCleared(); });
+
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                draw(e.touches[0], canvas, ctx);
+            }, { passive: false });
+            
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                draw(e.touches[0], canvas, ctx);
+            }, { passive: false });
+            
+            window.addEventListener('touchend', () => { isDrawing = false; checkCleared(); });
+
+            function draw(e, canvas, ctx) {
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                let x = e.touches ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
+                let y = e.touches ? e.touches[0].clientY - rect.top : e.clientY - rect.top;
+
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 40, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function checkCleared() {
+                if (canvas.dataset.revealed === "true") return;
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                let clearedPixels = 0;
+                for (let i = 3; i < imageData.data.length; i += 4) {
+                    if (imageData.data[i] === 0) clearedPixels++;
+                }
+                const clearedPercentage = (clearedPixels / (imageData.data.length / 4)) * 100;
+                
+                if (clearedPercentage > 5) {
+                    canvas.dataset.revealed = "true"; 
+                    canvas.style.opacity = '0';
+                    
+                    const container = canvas.closest('.image-container');
+                    if (container) {
+                        container.classList.add('revealed');
+                        setTimeout(() => {
+                            const rect = container.getBoundingClientRect();
+                            createBurstEffect(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        }, 50);
+                    }
+                    setTimeout(() => canvas.remove(), 500);
+                }
             }
         });
 
-        /* ==========================================
-           2. ЭФФЕКТ ВЗРЫВА СЕРДЕЧЕК
-           ========================================== */
-        function createSparks(x, y) {
-            const emojis = ['💖', '✨', '🐾', '🐱', '💕', '❤️'];
-            for (let i = 0; i < 20; i++) {
-                const spark = document.createElement('div');
-                spark.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-                spark.style.position = 'fixed';
-                spark.style.left = `${x}px`;
-                spark.style.top = `${y}px`;
-                spark.style.fontSize = `${Math.random() * 20 + 10}px`;
-                spark.style.pointerEvents = 'none';
-                spark.style.zIndex = '100';
-                spark.style.transition = 'all 1s cubic-bezier(0.25, 1, 0.5, 1)';
+        function initCanvas(canvas, ctx) {
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#b8860b');
+            gradient.addColorStop(0.5, '#ffd700');
+            gradient.addColorStop(1, '#daa520');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(canvas.dataset.text || "Сотри меня ✨", canvas.width / 2, canvas.height / 2);
+            
+            for(let i=0; i<20; i++) {
+                ctx.font = '20px Arial';
+                ctx.fillText('❄️', Math.random() * canvas.width, Math.random() * canvas.height);
+            }
+        }
+
+        function createBurstEffect(x, y) {
+            const emojis = ['❤️', '💖', '✨', '🌟', '🎄', '🎁', '❄️'];
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('reveal-particle');
+                particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
                 
-                document.body.appendChild(spark);
-
-                requestAnimationFrame(() => {
-                    const angle = Math.random() * Math.PI * 2;
-                    const distance = Math.random() * 120 + 40;
-                    const tx = Math.cos(angle) * distance;
-                    const ty = Math.sin(angle) * distance - 40;
-                    spark.style.transform = `translate(${tx}px, ${ty}px) scale(0) rotate(${Math.random() * 360}deg)`;
-                    spark.style.opacity = '0';
-                });
-
-                setTimeout(() => spark.remove(), 1000);
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 180 + 50;
+                particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                particle.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1200);
             }
         }
 
         /* ==========================================
-           3. ФОН (Canvas) С УЧЕТОМ ПЛОТНОСТИ ПИКСЕЛЕЙ (Retina)
+           2. СНЕЖИНКИ И ДЕД МОРОЗ
            ========================================== */
-        const canvas = document.getElementById('bgCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
+        const snowCanvas = document.getElementById('snowCanvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        
+        snowCanvas.width = width;
+        snowCanvas.height = height;
 
-        function resizeCanvas() {
-            const dpr = window.devicePixelRatio || 1;
-            width = window.innerWidth;
-            height = window.innerHeight;
-            
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
-            
-            ctx.scale(dpr, dpr);
-            
-            canvas.style.width = width + 'px';
-            canvas.style.height = height + 'px';
-        }
+        const snowflakes = [];
+        const snowEmojis = ['❄️', '❅', '❆', '✨', '🌟'];
 
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        const particles = [];
-        const particleCount = window.innerWidth < 600 ? 25 : 40; 
-        const emojis = ['💖', '🐾', '✨', '🌸', '💕'];
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
+        for (let i = 0; i < 50; i++) {
+            snowflakes.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                size: Math.random() * 12 + 8,
-                speedY: Math.random() * 0.8 + 0.3,
-                speedX: Math.random() * 0.4 - 0.2,
-                emoji: emojis[Math.floor(Math.random() * emojis.length)],
+                radius: Math.random() * 8 + 4,
+                speed: Math.random() * 1.5 + 0.5,
                 opacity: Math.random() * 0.5 + 0.3,
-                rotate: Math.random() * 360
+                emoji: snowEmojis[Math.floor(Math.random() * snowEmojis.length)]
             });
         }
 
-        function drawParticles() {
-            ctx.clearRect(0, 0, width, height);
+        function drawSnow() {
+            snowCtx.clearRect(0, 0, width, height);
+            snowflakes.forEach(flake => {
+                snowCtx.globalAlpha = flake.opacity;
+                snowCtx.font = flake.radius * 2 + 'px Arial';
+                snowCtx.fillText(flake.emoji, flake.x, flake.y);
 
-            particles.forEach(p => {
-                ctx.globalAlpha = p.opacity;
-                ctx.font = `${p.size}px Arial`;
-                
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rotate * Math.PI / 180);
-                ctx.fillText(p.emoji, -p.size/2, p.size/2);
-                ctx.restore();
+                flake.y += flake.speed;
+                flake.x += Math.sin(flake.y / 50) * 0.5;
 
-                p.y += p.speedY;
-                p.x += Math.sin(p.y / 40) * 0.5;
-                p.rotate += 0.2;
-
-                if (p.y > height + 20) {
-                    p.y = -20;
-                    p.x = Math.random() * width;
+                if (flake.y > height) {
+                    flake.y = -20;
+                    flake.x = Math.random() * width;
                 }
             });
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
 
-            requestAnimationFrame(drawParticles);
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            snowCanvas.width = width;
+            snowCanvas.height = height;
+        });
+
+        function spawnSanta() {
+            const santa = document.createElement('div');
+            santa.classList.add('santa-fly');
+            santa.innerHTML = '🎅🛷🦌🦌✨'; 
+            const randomTop = Math.random() * 30 + 5;
+            santa.style.top = `${randomTop}vh`;
+            document.body.appendChild(santa);
+
+            requestAnimationFrame(() => {
+                santa.classList.add('active');
+            });
+
+            setTimeout(() => santa.remove(), 18000);
         }
 
-        drawParticles();
+        setTimeout(spawnSanta, 3000);
+        setInterval(() => { if (!document.hidden) spawnSanta(); }, 25000);
     </script>
 </body>
 </html>
